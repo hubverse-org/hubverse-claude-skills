@@ -38,7 +38,13 @@ Personal preferences go in the importing file. Where a personal instruction conf
 
 ## Opening PRs and issues
 
-- Before opening a PR in an R package, run these on the changed R files and fix what they report: `air format <files>`, `lintr::lint("<file>")` for each file, and the package tests (`devtools::test()`). hubverse packages carry `air.toml` and `.lintr`, so both tools pick up the repository's configuration.
+- Before opening a PR in an R package, run these and fix what they report:
+  - `air format <files>` on the changed R files;
+  - `lintr::lint("<file>")` on each changed R file;
+  - the package tests, `devtools::test()`;
+  - `pkgdown::check_pkgdown()`, in a package with a pkgdown site (`_pkgdown.yml`). It checks `_pkgdown.yml` without building the site: every reference topic and article is in the site's index, and the site URL matches `DESCRIPTION`. A topic or article missing from the index fails the site build in CI.
+
+  Run lintr, the tests and `check_pkgdown()` with `Rscript --vanilla`. `R CMD check` and CI run the tests without the user's startup files, so a package attached in `.Rprofile` can hide problems that CI reports. Note that `--vanilla` also skips `.Renviron`. Set a variable that the tests need, such as `GITHUB_PAT`, in the shell.
 - Before asking for review, run the [`pre-review`](../skills/pre-review/SKILL.md) skill. It runs the checks that apply to the change and three independent agent reviews, and reports the evidence the PR body needs.
 - Always draft the full PR/issue **title and body first and show them to the user for review**. Only open (`gh pr create` / `gh issue create`) after the user confirms the actual text. Treat "open the PR/issue" as approval to proceed **once the user has seen the body**, not a licence to publish text they have not read. A PR/issue is outward-facing (visible to the team, tags people) and hard to walk back.
 - A PR body has three parts. A trivial PR gets the first part only. A long body is hard to take in when a reviewer first opens it, so everything after the first two parts is collapsed.

@@ -44,6 +44,7 @@ Decide which of these apply from the diff, the issue and the PR body. For each o
     - list the generics that dispatch on the class, and check them against the conventions on dispatch;
     - for a method on a class name another package could also set, such as `joint` or `quantile`, give an object from outside hubverse that class and confirm the method passes it on with `NextMethod()`;
     - modify an object of the class as a user would, with `dplyr::select()`, `dplyr::filter()` and `[`, and record what the class's methods do with the result.
+13. **Site index.** In a package with a pkgdown site (`_pkgdown.yml`), run `Rscript --vanilla -e 'pkgdown::check_pkgdown()'`.
 
 ## 3. Run three independent reviews
 
