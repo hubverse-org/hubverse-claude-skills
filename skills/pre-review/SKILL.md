@@ -40,6 +40,10 @@ Decide which of these apply from the diff, the issue and the PR body. For each o
 9. **Notification.** Decide whether hub administrators, modelers or maintainers of downstream tools need to hear about the change before or at release. They do when the change makes files fail that passed before, changes what an output or file contains, or needs anyone to act. A scan of some hubs does not cover every hub, so a change that can fail files anywhere needs an announcement even when the scan found no failures. If it does, draft an entry for the Announcements category of the org Discussions (https://github.com/orgs/hubverse-org/discussions) with a "What you need to do" row for each audience, and a short email for the mailing list (https://groups.io/g/hubverse) that links to it. Say in the PR body that the change needs announcing.
 10. **Repository history.** For each line the change removes or loosens, such as a version pin, a guard or a skipped test, read its `git log -L` or `git blame` to find why it was added. Keep it unless that reason no longer holds.
 11. **Documented behaviour.** When documentation states what the software does, build each example it gives and run it against the released or `main` version. Confirm every stated outcome and every count in the text or a table. Check claims about allowed values against the schema or the function's arguments.
+12. **S3 classes and methods.** For each class or S3 method the change adds, including methods on classes an earlier PR added:
+    - list the generics that dispatch on the class, and check them against the conventions on dispatch;
+    - for a method on a class name another package could also set, such as `joint` or `quantile`, give an object from outside hubverse that class and confirm the method passes it on with `NextMethod()`;
+    - modify an object of the class as a user would, with `dplyr::select()`, `dplyr::filter()` and `[`, and record what the class's methods do with the result.
 
 ## 3. Run three independent reviews
 
