@@ -45,7 +45,7 @@ The user confirms the verdicts before any fix is made. Raise a fix that changes 
 
 ## 4. Re-read
 
-Spawn the `hubverse:hubverse-cold-reader` agent on the rewritten passages only, with the path to the PR body and to `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`. Run the full `pre-review` only when the fixes were large.
+Write the PR body, as updated, to a file in the scratchpad. Spawn the `hubverse:hubverse-cold-reader` agent on the rewritten passages only, with the path to that file and to `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`. When a rewritten passage is written for Claude, such as a skill or the conventions, spawn `hubverse:hubverse-instruction-reader` on it too. Run the full `pre-review` only when the fixes were large.
 
 ## 5. Draft the replies
 

@@ -1,6 +1,6 @@
 ---
 name: pre-review
-description: Verify a change before asking the team to review it. Runs the checks that apply to the change, then three independent reviews by fresh agents (correctness, parsimony, cold reader), and reports the evidence for the PR body. Use before saying work is ready for review, before drafting a PR body, and on each PR of a stack.
+description: Verify a change before asking the team to review it. Runs the checks that apply to the change, then independent reviews by fresh agents (correctness, parsimony, cold reader, and an instruction reader for text written for Claude), and reports the evidence for the PR body. Use before saying work is ready for review, before drafting a PR body, and on each PR of a stack.
 argument-hint: "[base ref or PR number] [related PR numbers...]"
 ---
 
@@ -46,13 +46,14 @@ Decide which of these apply from the diff, the issue and the PR body. For each o
     - modify an object of the class as a user would, with `dplyr::select()`, `dplyr::filter()` and `[`, and record what the class's methods do with the result.
 13. **Site index.** In a package with a pkgdown site (`_pkgdown.yml`), run `Rscript --vanilla -e 'pkgdown::check_pkgdown()'`.
 
-## 3. Run three independent reviews
+## 3. Run independent reviews
 
 Spawn these agents in parallel with the Agent tool:
 
 - `hubverse:hubverse-correctness-reviewer`, with the repository, the base, the issue and the related PRs.
 - `hubverse:hubverse-parsimony-reviewer`, with the same inputs and the path to the hubverse index.
 - `hubverse:hubverse-cold-reader`, with the path to the PR body draft and the files the change adds or edits.
+- `hubverse:hubverse-instruction-reader`, when the change adds or edits instructions written for Claude, such as a skill, an agent definition, the conventions or a `CLAUDE.md` file. Give it those files.
 
 Give each one the path to the conventions: `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`, or the changed `conventions/hubverse.md` when the change edits the conventions. Do not give them the reasoning behind the design, the alternatives that were rejected, or your own view of the change. A reviewer that knows why each choice was made tends to accept it.
 

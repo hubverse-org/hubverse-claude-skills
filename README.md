@@ -9,7 +9,7 @@ Shared [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skill
 | [`dashboard-local-build`](skills/dashboard-local-build) | Build a hub dashboard locally end to end using the three-tool pipeline (predtimechart, predevals, site-builder), with optional swap-in of dev versions of any tool. |
 | [`dashboard-smoke-test`](skills/dashboard-smoke-test) | Set up `smoke-test` branches across dashboard tool repos so a skill can be tested against dev versions, then verify and clean up. |
 | [`hubverse-release`](skills/hubverse-release) | Walk through the hubverse R package release checklist end to end (version bump, NEWS, release branch and PR, optional CRAN prep, tag, GitHub release, post-release dev bump). |
-| [`pre-review`](skills/pre-review) | Verify a change before asking for review: run the checks that apply, then independent correctness, parsimony and cold-reader reviews by fresh agents, and report the evidence for the PR body. |
+| [`pre-review`](skills/pre-review) | Verify a change before asking for review: run the checks that apply, then independent correctness, parsimony, cold-reader and instruction-reader reviews by fresh agents, and report the evidence for the PR body. |
 | [`respond-to-review`](skills/respond-to-review) | Answer review comments on your own PR: triage each comment, fix the work, re-read the rewritten parts with a fresh agent, and draft the replies, inline where an answer belongs to one line and in the main reply for wider changes. |
 | [`explore-hub`](skills/explore-hub) | A prototype skill to help hub administrators explore a hub. See [explore-hub/README.md](explore-hub/README.md) for details. |
 
@@ -20,6 +20,7 @@ Shared [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skill
 | [`hubverse-correctness-reviewer`](agents/hubverse-correctness-reviewer.md) | Finds bugs that a real caller or a real hub would hit, and runs code to confirm them. |
 | [`hubverse-parsimony-reviewer`](agents/hubverse-parsimony-reviewer.md) | Checks whether a change is the smallest one that resolves its issue, and looks for existing code that already does part of the job. |
 | [`hubverse-cold-reader`](agents/hubverse-cold-reader.md) | Reads the user-facing text as a team member who has not followed the work, and reports what would slow a reader down. |
+| [`hubverse-instruction-reader`](agents/hubverse-instruction-reader.md) | Follows instructions written for Claude, such as skills and conventions, on realistic tasks, and reports where Claude would get stuck or do the wrong thing. |
 
 ## Setup
 
