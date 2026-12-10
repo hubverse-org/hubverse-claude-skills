@@ -44,7 +44,7 @@ The user confirms the verdicts before any fix is made. Raise a fix that changes 
 
 ## 4. Re-read
 
-Run one fresh cold-reader agent on the rewritten passages only, with the cold-reader prompt from the `pre-review` skill. Run the full `pre-review` only when the fixes were large.
+Spawn the `hubverse-cold-reader` agent on the rewritten passages only, with the path to the PR body and to `conventions/hubverse.md` in this repository. Run the full `pre-review` only when the fixes were large.
 
 ## 5. Draft the replies
 

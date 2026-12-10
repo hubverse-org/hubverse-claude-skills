@@ -13,6 +13,14 @@ Shared [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skill
 | [`respond-to-review`](skills/respond-to-review) | Answer review comments on your own PR: triage each comment, fix the work, re-read the rewritten parts with a fresh agent, and draft the replies, inline where an answer belongs to one line and in the main reply for wider changes. |
 | [`explore-hub`](skills/explore-hub) | A prototype skill to help hub administrators explore a hub. See [explore-hub/README.md](explore-hub/README.md) for details. |
 
+## Available agents
+
+| Agent | Description |
+|-------|-------------|
+| [`hubverse-correctness-reviewer`](agents/hubverse-correctness-reviewer.md) | Finds bugs that a real caller or a real hub would hit, and runs code to confirm them. |
+| [`hubverse-parsimony-reviewer`](agents/hubverse-parsimony-reviewer.md) | Checks whether a change is the smallest one that resolves its issue, and looks for existing code that already does part of the job. |
+| [`hubverse-cold-reader`](agents/hubverse-cold-reader.md) | Reads the user-facing text as a team member who has not followed the work, and reports what would slow a reader down. |
+
 ## Setup
 
 Clone this repository:
@@ -25,6 +33,13 @@ Symlink the skills you want into your personal skills directory:
 
 ```bash
 ln -s ~/hubverse-claude-skills/skills/<skill-name> ~/.claude/skills/<skill-name>
+```
+
+The `pre-review` and `respond-to-review` skills call the review agents in [`agents/`](agents). Symlink each agent into your personal agents directory:
+
+```bash
+mkdir -p ~/.claude/agents
+for f in ~/hubverse-claude-skills/agents/*.md; do ln -s "$f" ~/.claude/agents/; done
 ```
 
 To update skills, pull the latest changes:

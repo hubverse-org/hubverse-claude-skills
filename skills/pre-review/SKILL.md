@@ -43,29 +43,13 @@ Decide which of these apply from the diff, the issue and the PR body. For each o
 
 ## 3. Run three independent reviews
 
-Spawn three agents in parallel with the Agent tool. Give each one only the inputs from step 1 and the path to `conventions/hubverse.md` in this repository. Do not give them the reasoning behind the design, the alternatives that were rejected, or your own view of the change. A reviewer that knows why each choice was made tends to accept it.
+Spawn these agents in parallel with the Agent tool:
 
-**Correctness.**
+- `hubverse-correctness-reviewer`, with the repository, the base, the issue and the related PRs.
+- `hubverse-parsimony-reviewer`, with the same inputs and the path to the hubverse index.
+- `hubverse-cold-reader`, with the path to the PR body draft and the files the change adds or edits.
 
-> Review the change in `<repo>` against `<base>` for correctness. The issue it resolves is `<issue>`, and the related PRs are `<PRs>`. Find bugs that a real caller or a real hub would hit. Try caller-shaped inputs: an argument forwarded as an explicit `NULL`, both or neither of a pair of alternative arguments, an object built from a different table or round, and a missing column. Check every skip and early-return path, every error path, and what the user sees when an internal step fails. Check that information reported in more than one place, such as a message and a table, agrees. Look for the same fault in code the change did not touch. For documentation, check each stated rule against every example on the page and against the software. A rule that an example contradicts is wrong. Run code to confirm a finding wherever you can, and say which findings you ran and which come from reading. Report each finding with `file:line`, the input that triggers it, and the wrong result.
-
-**Parsimony.**
-
-> Read issue `<issue>`, then the change in `<repo>` against `<base>`, and the related PRs `<PRs>`. Decide whether this is the smallest change that resolves the issue. Search the repository and the hubverse org for functions, options or mechanisms that already do part of the job. The hubverse index lists every repository (`<index path>`). Identify parts of the change that the issue does not need, parts that could be a separate PR, and claims of benefit that the PR does not measure. For each part that rewrites working code, say what the rewrite buys that the rest of the change does not already deliver, and whether the PR shows it. Flag helpers that add indirection without being reused, as well as duplicated blocks. For each finding, say what the simpler option is and what it would cost to adopt it.
-
-**Cold reader.**
-
-> You are a hubverse team member who has not followed this work. Read the PR body `<path>`, then the user-facing documentation the change adds or edits (roxygen, vignettes, NEWS, error and warning messages), then the code comments. List:
-> - every term that is used before it is defined, including benchmark labels and shorthand for functions;
-> - every hubverse term used differently from how docs.hubverse.io defines it, for example calling a task ID "compound" when the compound task ID set is what the docs define;
-> - every everyday word a hubverse reader could take as a hubverse term or a different action, for example "model" where `model_id` is meant, or "evaluate" where "validate" could be read;
-> - every passage you had to read twice, with what you understood it to mean;
-> - every rule or behaviour explained in the abstract, with no minimal, realistic example;
-> - every example that starts before the context it depends on, such as which hub, which configuration and who is acting;
-> - every rule stated more broadly than the examples on the same page allow;
-> - every passage longer than it needs to be, and what it would say in one or two sentences;
-> - every claim that the PR body does not back with evidence.
-> Quote the passage for each finding. Rank the findings by how much each one would slow a reviewer down, and report at most the top 10.
+Give each one the path to `conventions/hubverse.md` in this repository. Do not give them the reasoning behind the design, the alternatives that were rejected, or your own view of the change. A reviewer that knows why each choice was made tends to accept it.
 
 ## 4. Triage
 
