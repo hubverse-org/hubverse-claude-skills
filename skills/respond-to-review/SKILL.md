@@ -1,6 +1,6 @@
 ---
 name: respond-to-review
-description: Answer review comments on a PR you authored. Triages each comment (valid, misreading, question, out of scope), fixes the work, re-reads the rewritten parts with a fresh agent, and drafts the replies, inline where an answer belongs to one line and in the main reply for wider changes. Use when your PR has new review comments to address.
+description: Answer review comments on a PR you authored. Triages each comment (valid, misreading, question, out of scope, already addressed), fixes the work, re-reads the rewritten parts with a fresh agent, and drafts the replies, inline where an answer belongs to one line and in the main reply for wider changes. Use when your PR has new review comments to address.
 argument-hint: "[PR number]"
 ---
 
@@ -31,6 +31,7 @@ Give each comment one verdict. Before changing anything, present the verdicts in
 | Misreading | Treat it as a clarity bug. Fix the text, and explain the intended meaning in the reply. |
 | Question | Answer it in the reply. Change the work only if the answer shows a gap. |
 | Out of scope | Say so in the reply, and file an issue if there is work to do. |
+| Already addressed | Name the commit that addresses it in the reply. |
 
 Judge each comment against the work as its reader meets it, for example the rendered page for documentation, not against what the author knows. State each verdict plainly, including when the reviewer is right.
 
