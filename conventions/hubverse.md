@@ -41,23 +41,33 @@ Personal preferences go in the importing file. Where a personal instruction conf
 - Before opening a PR in an R package, run these on the changed R files and fix what they report: `air format <files>`, `lintr::lint("<file>")` for each file, and the package tests (`devtools::test()`). hubverse packages carry `air.toml` and `.lintr`, so both tools pick up the repository's configuration.
 - Before asking for review, run the [`pre-review`](../skills/pre-review/SKILL.md) skill. It runs the checks that apply to the change and three independent agent reviews, and reports the evidence the PR body needs.
 - Always draft the full PR/issue **title and body first and show them to the user for review**. Only open (`gh pr create` / `gh issue create`) after the user confirms the actual text. Treat "open the PR/issue" as approval to proceed **once the user has seen the body**, not a licence to publish text they have not read. A PR/issue is outward-facing (visible to the team, tags people) and hard to walk back.
-- A PR body has, in this order and only as far as the change warrants:
-  - **What changed and why** (always). Open with a sentence on the problem being tackled, where there is one, and how the PR addresses it.
-  - **How the pieces fit**, when the change adds or reshapes more than a couple of functions, or when what the code does depends on several conditions in combination:
-    - the object or entry point the change revolves around, and its shape;
-    - a table of new functions, each with what it does and what uses it;
-    - a table of existing functions whose role changed, with before and after;
-    - a call tree showing how they connect;
-    - a condition tree, where the outcome depends on several conditions in combination. Show each path from the conditions to its outcome (the error, value or action), and mark the paths the change adds or alters. Follow it with a short list of what happened on the altered paths before the change;
-    - a reading order.
+- A PR body has three parts. A trivial PR gets the first part only. A long body is hard to take in when a reviewer first opens it, so everything after the first two parts is collapsed.
+  1. **Summary**: one or two paragraphs that a teammate who has not followed the work can read in a minute. Open with the wider effort the PR belongs to, or the problem: what users were doing, and what went wrong. Then say what the PR does about it. End with the `Resolves #n` line, and say here if the PR needs another merged first.
+  2. **What to check** (`### What to check`): where a reviewer should look, in reading order, user-facing content first. Give each item in the form that is easiest to view:
+     - the rendered documentation, linked at the page in the PR's pkgdown preview, not the source file;
+     - the messages and printed output users see, linked to the snapshot file at the PR's head commit, or shown as a short example in the body;
+     - the few code lines to read closely, as `file:line`;
+     - any behaviour change, with its consequence and the evidence for it, such as how many real hubs newly fail.
 
-    This maps the change, not the files. Describe mechanical changes repeated across files once, in the reading order.
-  - **What to check**: the places where a reviewer has to exercise judgement, each with the question to answer, and any behaviour change and its consequences.
-  - **Tests and verification**: what the tests assert, and for a bug fix, that they fail on `main`. Back every claim the PR makes with evidence in one or two lines: the inputs and paths covered, results on real hubs for stricter behaviour, benchmarks for each path whose cost changes, and the merge and release order across repositories.
-  - **Who needs to know**, when hub administrators, modelers or maintainers of downstream tools have to hear about the change: what they will notice, what they need to do, and a link to the announcement draft.
-  - **Out of scope**: links to filed issues. Do not list future work as prose.
+     Where an example in the body helps a reviewer read an item, point to it from the item. Ask the reviewer a question only where their judgement is needed. Do not list settled design as something to check.
+  3. **Everything else**, inside `<details><summary>Details</summary>` … `</details>`, in this order and only as far as the change warrants:
+     - **How the pieces fit**, when the change adds or reshapes more than a couple of functions, or when what the code does depends on several conditions in combination:
+       - the object or entry point the change revolves around, and its shape;
+       - a table of new functions, each with what it does and what uses it;
+       - a table of existing functions whose role changed, with before and after;
+       - a call tree showing how they connect;
+       - a condition tree, where the outcome depends on several conditions in combination. Show each path from the conditions to its outcome (the error, value or action), and mark the paths the change adds or alters. Follow it with a short list of what happened on the altered paths before the change;
+       - a reading order.
 
-  Do not walk the diff file by file. The diff view does that. A trivial PR gets the first part only.
+       This maps the change, not the files. Describe mechanical changes repeated across files once, in the reading order.
+     - **Tests and verification**: what the tests assert, and for a bug fix, that they fail on `main`. Back every claim the PR makes with evidence in one or two lines: the inputs and paths covered, results on real hubs for stricter behaviour, benchmarks for each path whose cost changes, and the merge and release order across repositories.
+     - **Who needs to know**, when hub administrators, modelers or maintainers of downstream tools have to hear about the change: what they will notice, what they need to do, and a link to the announcement draft.
+     - **Out of scope**: links to filed issues. Do not list future work as prose.
+
+  Do not walk the diff file by file. The diff view does that.
+- **Examples in a PR body** show the change as a user meets it: the output a user would see, on real data where possible, such as a round from a real hub or model output from hubExamples. Several examples go from the simplest to the most involved and share one fixture (see Sequences of examples). Define each term and label that a tree or table uses before it.
+- Keep `file:line` references in the PR body and inline comments current as the code changes.
+- Record a decision in Details, or as an inline comment at the line it concerns, when it rests on something the diff does not show, such as a check in another package. This covers findings from local review that were rejected for that reason, so that a later reviewer or agent does not raise them again. State the fact the decision rests on, not the discussion. Leave out decisions a reviewer can judge from the diff: recording them only primes a fresh review to accept them.
 - **Inline comments on your own PR** give reviewers implementation context where it reads best next to the code: why a piece is shaped the way it is, how two changed pieces connect, or where to start reading. Unlike code comments, they may explain what changed and why. On a larger change, they let a reviewer skim the code and stop only where it matters. Use them sparingly, on the few places that carry the change, and do not repeat the PR body. Draft them with the PR body for the user to review, then post each with:
   ```sh
   gh api repos/{owner}/{repo}/pulls/{number}/comments \
@@ -199,6 +209,7 @@ When a page or section needs several examples, they should read as one story.
 - After adding a test for a change, break the code it covers once and confirm the test fails.
 - Before opening a PR that replaces or rewrites tests, pair every removed snapshot or assertion with its replacement and record a verdict for each.
 - Test the paths that callers take, not only the default one. For each new or changed argument of an exported function, test it omitted, as an explicit `NULL`, combined with its alternatives, and malformed. Confirm that existing skips and early returns are still reached.
+- **Snapshot what users read, and assert everything else.** A snapshot tests text a user sees: an error, warning or message, or a print method's output. Check returned values, classes and structure with explicit expectations against literals. A snapshot of `str()` or of printed data shows only part of the values, and it breaks when R or a dependency changes its formatting. Add a snapshot because that output needs a test, not to give the PR something to show. Where several cases produce the same kind of output, one snapshot is enough, and the other cases assert the fields that matter, such as the error count.
 - Keep test fixtures valid. A hub config built for a test must pass `hubAdmin::validate_config()`, unless the test is about an invalid config.
 - Watch for assertions weaker than they look: multi-class `expect_s3_class()` without `exact = TRUE`, `ignore_attr`, checks of `head()` or of unique values only, `expect_true(length(x) > 0)`, warnings no longer asserted.
 - Before using `testthat::local_mocked_bindings()` (or `with_mocked_bindings()`), read its docs / `vignette("mocking", package = "testthat")`. Do **not** reach for `.package = "otherpkg"` to mock a dependency called via `otherpkg::fun()`. The docs discourage it (it modifies a namespace we don't own and affects all callers). Instead import the function (`@importFrom otherpkg fun`), call it unqualified, and mock it in our own namespace with no `.package`.
