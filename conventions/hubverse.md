@@ -100,12 +100,17 @@ All transitions below use the "hubverse Development overview" project (org proje
 
 | Status | Option id |
 |---|---|
+| Needs clarification | `75abb669` |
+| Wishlist | `4c3bb079` |
 | Todo | `f75ad846` |
+| Up Next | `ad06e1ff` |
 | In Progress | `47fc9ee4` |
 | Ready for Review | `3bd9ef5a` |
 | Reviewed/Awaiting Changes | `0bf178f5` |
 | Changes Made / Awaiting approval | `6e95b446` |
 | Reviewed/Ready to Merge | `d291820a` |
+| Done | `98236657` |
+| On hold | `8d4f93e4` |
 
 ```sh
 gh project item-edit \
