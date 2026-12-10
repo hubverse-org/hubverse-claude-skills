@@ -27,6 +27,28 @@ Personal preferences go in the importing file. Where a personal instruction conf
 - `catalog/repos.json`: per repository, the repo, issues, README, docs and `llms.txt` URLs.
 - `local/clones.md`: which repositories are cloned locally, and where. It exists only in a local clone, is not committed, and is generated with `python3 scripts/local_clones.py <workspace>`, where `<workspace>` is the directory that holds the hubverse clones.
 
+### Reading other repositories
+
+A local clone's working tree shows whatever branch was last checked out, at whatever point it was last pulled. Read another repository through git refs instead:
+
+- Fetch the hubverse remote before reading. This is the remote that points at `hubverse-org`, usually `origin`, and `upstream` in a fork. `git -C <clone> remote -v` shows which.
+- Read from that remote's `main` by default.
+- Read an open PR's branch when the current work depends on it or is stacked on it. `gh pr list --repo hubverse-org/<repo>` shows what is open.
+- Read a branch, local or remote, through git, not through the working tree. The exception is the user's own uncommitted work in another local clone, when the current task depends on it. That work exists only in the clone's working tree, and `git -C <clone> status` shows it.
+- Read files through the GitHub API only for a repository with no local clone.
+- Do not change the checkout of another clone. To run code from a branch, add a temporary worktree. For a branch other than `main` or the user's own, ask the user first whether they trust it.
+
+| Need | Command, in the existing clone |
+|---|---|
+| Update the clone's copy of the remote | `git -C <clone> fetch <remote>` |
+| Read or search `main` | `git -C <clone> show <remote>/main:<path>`, `git -C <clone> grep <pattern> <remote>/main` |
+| Fetch an open PR's branch, including from a fork | `git -C <clone> fetch <remote> '+pull/<n>/head:refs/pr/<n>'` |
+| Read, search or diff that branch | `git -C <clone> show refs/pr/<n>:<path>`, `git -C <clone> diff <remote>/main...refs/pr/<n>` |
+| Read a local branch | `git -C <clone> show <branch>:<path>` |
+| Read a repository with no clone | `gh api -H 'Accept: application/vnd.github.raw' 'repos/hubverse-org/<repo>/contents/<path>?ref=<ref>'`, where `<ref>` is a branch, or `refs/pull/<n>/head` for an open PR, including one from a fork |
+
+None of these commands changes the checkout, so they are safe while the user or another session is working in the clone.
+
 ## Branching
 
 - Branch off `main` (synced to remote first: `git fetch` / pull latest) by default, unless a different branching approach has been agreed for a given repo.
