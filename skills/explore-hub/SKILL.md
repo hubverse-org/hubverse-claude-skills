@@ -18,7 +18,7 @@ metadata:
 3. **State assumptions before writing any code** - identify every parameter that isn't fully specified (e.g., "recent", "this season", an unspecified location or target). Present them as a blockquote with a bold **Assumptions** header and one bullet per assumption, e.g.:
    > **Assumptions**
    > - "Recent" means the last 4 rounds
-   > - Season is 2025–2026 (August 1, 2025 – July 31, 2026)
+   > - Season is the current one (from the most recent August 1 to the following July 31)
 
    Do not wait for confirmation; proceed with those assumptions.
    - **Season convention**: unless the user specifies otherwise, seasons run August 1 – July 31; the current season began the most recent August 1.
@@ -45,7 +45,7 @@ metadata:
 
 - Documentation: Full documentation is at https://docs.hubverse.io/en/latest/ .
 - Python hub-data library: The https://github.com/hubverse-org/hub-data library (documentation at https://hubverse-org.github.io/hub-data/ ) provides functionality to access a hub's data via Python. It's required by @scripts/util.py , which supports this skill.
-- Running Python: We use https://docs.astral.sh/uv/ to run Python scripts. When you load this skill, note the directory containing this SKILL.md file - call it `SKILL_DIR`. (You can confirm it from the absolute path of any `@`-referenced file you read.) Run `uv sync --project $SKILL_DIR` once to set up the environment, then use `uv run --project $SKILL_DIR python3` to execute scripts. **Never run Python inline via heredoc (`uv run python3 - << 'EOF'`).** Always write the script to `/tmp/explore_hub_query.py` using the `Write` tool, then run `uv run --project $SKILL_DIR python3 /tmp/explore_hub_query.py`. **Important:** Before calling `Write`, first run `rm -f /tmp/explore_hub_query.py` via Bash to ensure the file doesn't exist - `Write` fails on existing files that haven't been read in the current session.
+- Running Python: We use https://docs.astral.sh/uv/ to run Python scripts. When you load this skill, note the directory containing this SKILL.md file - call it `SKILL_DIR`. (You can confirm it from the absolute path of any `@`-referenced file you read.) Run `uv sync --project $SKILL_DIR` once to set up the environment, then use `uv run --project $SKILL_DIR python3` to execute scripts. **Never run Python inline via heredoc (`uv run python3 - << 'EOF'`).** Always write the script to `/tmp/explore_hub_query.py` using the `Write` tool, then run `uv run --project $SKILL_DIR python3 /tmp/explore_hub_query.py`. Before calling `Write`, run `rm -f /tmp/explore_hub_query.py` via Bash, because `Write` fails on an existing file that hasn't been read in the current session.
 
 
 

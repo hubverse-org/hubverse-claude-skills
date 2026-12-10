@@ -53,7 +53,7 @@ Valid bump levels are: major, minor, patch.
 
 ## Phase 1a — CRAN submission prep (only if user opted in during setup)
 
-If the user opted in to preparing a CRAN submission, perform these steps BEFORE requesting review. The reviewer should see the final submission-ready state of the package. IMPORTANT: Never actually run `devtools::release()` or submit to CRAN — only prepare the submission and show the user the command to run manually.
+If the user opted in to preparing a CRAN submission, perform these steps before requesting review, so the reviewer sees the final submission-ready state of the package. Do not run `devtools::release()` or submit to CRAN yourself, because a submission cannot be withdrawn. Prepare it and show the user the command to run.
 
 13. Run `devtools::check(remote = TRUE, manual = TRUE)` locally.
 
@@ -97,7 +97,7 @@ After the PR is approved, but BEFORE merging, the user submits to CRAN. Do NOT m
 
 ## Phase 3 — Merge, tag, and release (only after PR approval and, if CRAN, acceptance)
 
-IMPORTANT: Confirm with the user that the PR is approved (and, if a CRAN release, that CRAN has accepted the package) before proceeding.
+Confirm with the user that the PR is approved (and, for a CRAN release, that CRAN has accepted the package) before proceeding. Tags and releases are public once pushed.
 
 23. **Create a signed tag**:
     ```
@@ -128,7 +128,7 @@ IMPORTANT: Confirm with the user that the PR is approved (and, if a CRAN release
 
 ## Important notes
 
-- Do NOT add `Co-Authored-By` lines to commits created by this skill.
+- Do not add `Co-Authored-By` lines to commits created by this skill, because they are mechanical version and release commits.
 - Pause for user confirmation before any destructive or hard-to-reverse action (tagging, pushing tags, creating releases).
 - When asking the user to confirm something (e.g. bump level, tag message, pushing tags), use the `AskUserQuestion` tool with `"yes"` as the first option in `options` so the user can just press Enter to accept.
 - Never run `devtools::release()` or submit to CRAN directly. Only prepare and show the user the command.

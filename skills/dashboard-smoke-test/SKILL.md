@@ -53,7 +53,7 @@ Reuse the **known repo procedure** from `/dashboard-local-build`. For each repo:
    git clone "https://github.com/hubverse-org/<repo-name>.git" "/tmp/<repo-name>"
    ```
 
-4. **Save path.** If the resolved path is new or changed, use `AskUserQuestion`:
+4. **Save path.** Skip this step if the resolved path is under `/tmp/` (ephemeral paths must never be saved). Otherwise, if the resolved path is new or changed, use `AskUserQuestion`:
    - header: "Save path"
    - Option 1: "Yes (Recommended)" with description "Save this path to ~/.claude/dashboard-repos.yml for future runs"
    - Option 2: "No" with description "Don't save, ask again next time"
