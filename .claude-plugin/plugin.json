@@ -1,0 +1,10 @@
+{
+  "name": "hubverse",
+  "description": "Skills, review agents and conventions for hubverse-org development",
+  "author": {
+    "name": "hubverse-org",
+    "url": "https://github.com/hubverse-org"
+  },
+  "homepage": "https://github.com/hubverse-org/hubverse-claude-skills",
+  "repository": "https://github.com/hubverse-org/hubverse-claude-skills"
+}

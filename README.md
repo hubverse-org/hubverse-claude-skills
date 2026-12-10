@@ -23,30 +23,30 @@ Shared [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skill
 
 ## Setup
 
-Clone this repository:
+This repository is a Claude Code plugin, `hubverse`, with its own marketplace. Clone it to a directory you keep on `main`:
 
 ```bash
 git clone git@github.com:hubverse-org/hubverse-claude-skills.git ~/hubverse-claude-skills
 ```
 
-Symlink the skills you want into your personal skills directory:
+Then, in Claude Code, add the clone as a marketplace and install the plugin:
 
-```bash
-ln -s ~/hubverse-claude-skills/skills/<skill-name> ~/.claude/skills/<skill-name>
+```
+/plugin marketplace add ~/hubverse-claude-skills
+/plugin install hubverse@hubverse-claude-skills
 ```
 
-The `pre-review` and `respond-to-review` skills call the review agents in [`agents/`](agents). Symlink each agent into your personal agents directory:
+Claude Code reads a marketplace added from a local directory in place, without copying it ([Host a marketplace](https://code.claude.com/docs/en/plugins/host-marketplace)). The plugin therefore runs whatever that clone has checked out, from the next session or after `/reload-plugins`. Keep this clone, the install clone, on `main`. To work on the plugin, see Developing the plugin.
+
+The skills and agents take the plugin's prefix: `/hubverse:pre-review`, `hubverse:hubverse-cold-reader`.
+
+To update, pull the latest changes:
 
 ```bash
-mkdir -p ~/.claude/agents
-for f in ~/hubverse-claude-skills/agents/*.md; do ln -s "$f" ~/.claude/agents/; done
+git -C ~/hubverse-claude-skills pull --ff-only
 ```
 
-To update skills, pull the latest changes:
-
-```bash
-cd ~/hubverse-claude-skills && git pull
-```
+If you symlinked skills or agents from this repository into `~/.claude/skills` or `~/.claude/agents`, remove those links once the plugin is installed, so that each skill is loaded once.
 
 ## Shared conventions
 
@@ -70,10 +70,29 @@ python3 hubverse-llm-index/scripts/local_clones.py .
 
 Re-run the last command after cloning more repositories.
 
+## Developing the plugin
+
+To try a change for one session, load a working clone in place of the installed plugin:
+
+```bash
+claude --plugin-dir <path to your working clone>
+```
+
+To use a branch in every session until you change it, install the plugin from GitHub, pinned to that branch, in place of the install clone:
+
+```
+/plugin marketplace add hubverse-org/hubverse-claude-skills#<branch>
+/plugin install hubverse@hubverse-claude-skills
+```
+
+The plugin then runs the last commit of the branch that you pushed. To pick up newer commits, push them and run `/plugin marketplace update hubverse-claude-skills`. To go back to `main`, remove the marketplace with `/plugin marketplace remove hubverse-claude-skills` and add the install clone again.
+
+To check the plugin and marketplace manifests in `.claude-plugin/`, run `claude plugin validate .` from the root of your working clone.
+
 ## Adding a new skill
 
-1. Create a new directory under `skills/` with a `SKILL.md` file
-2. Open a pull request for review
-3. Once merged, team members symlink the new skill into their personal skills directory
+1. Create a new directory under `skills/` with a `SKILL.md` file.
+2. Open a pull request for review.
+3. Once it is merged, team members get the skill when they pull their install clone (see Setup).
 
 See the [Claude Code skills documentation](https://docs.anthropic.com/en/docs/claude-code/skills) for details on writing skills.

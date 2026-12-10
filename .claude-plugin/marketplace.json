@@ -1,0 +1,15 @@
+{
+  "name": "hubverse-claude-skills",
+  "description": "The hubverse plugin for Claude Code",
+  "owner": {
+    "name": "hubverse-org",
+    "url": "https://github.com/hubverse-org"
+  },
+  "plugins": [
+    {
+      "name": "hubverse",
+      "source": "./",
+      "description": "Skills, review agents and conventions for hubverse-org development"
+    }
+  ]
+}

@@ -49,11 +49,11 @@ Decide which of these apply from the diff, the issue and the PR body. For each o
 
 Spawn these agents in parallel with the Agent tool:
 
-- `hubverse-correctness-reviewer`, with the repository, the base, the issue and the related PRs.
-- `hubverse-parsimony-reviewer`, with the same inputs and the path to the hubverse index.
-- `hubverse-cold-reader`, with the path to the PR body draft and the files the change adds or edits.
+- `hubverse:hubverse-correctness-reviewer`, with the repository, the base, the issue and the related PRs.
+- `hubverse:hubverse-parsimony-reviewer`, with the same inputs and the path to the hubverse index.
+- `hubverse:hubverse-cold-reader`, with the path to the PR body draft and the files the change adds or edits.
 
-Give each one the path to `conventions/hubverse.md` in this repository. Do not give them the reasoning behind the design, the alternatives that were rejected, or your own view of the change. A reviewer that knows why each choice was made tends to accept it.
+Give each one the path to the conventions: `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`, or the changed `conventions/hubverse.md` when the change edits the conventions. Do not give them the reasoning behind the design, the alternatives that were rejected, or your own view of the change. A reviewer that knows why each choice was made tends to accept it.
 
 ## 4. Triage
 

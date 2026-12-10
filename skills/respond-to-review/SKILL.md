@@ -6,7 +6,7 @@ argument-hint: "[PR number]"
 
 Answer the reviews on your own PR. The judgement is yours and the user's. This skill covers the steps around it, which are the ones that get missed.
 
-The conventions on writing replies are in the "Responding to reviews" section of `conventions/hubverse.md`. The board transitions are in its "Project board" section.
+The conventions on writing replies are in the "Responding to reviews" section of `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`. The board transitions are in its "Project board" section.
 
 Show the user each result once. Later steps report only what is new, and refer to earlier results by comment rather than repeating them. A request for input lists only the comments that need a decision.
 
@@ -45,7 +45,7 @@ The user confirms the verdicts before any fix is made. Raise a fix that changes 
 
 ## 4. Re-read
 
-Spawn the `hubverse-cold-reader` agent on the rewritten passages only, with the path to the PR body and to `conventions/hubverse.md` in this repository. Run the full `pre-review` only when the fixes were large.
+Spawn the `hubverse:hubverse-cold-reader` agent on the rewritten passages only, with the path to the PR body and to `${CLAUDE_PLUGIN_ROOT}/conventions/hubverse.md`. Run the full `pre-review` only when the fixes were large.
 
 ## 5. Draft the replies
 
